@@ -45,4 +45,15 @@ const url =
     // Fuseau horaire de Brazzaville
     `&timezone=Africa%2FBrazzaville`;
 
+/* =========================================
+   4. ENVOI DE LA REQUÊTE À L'API
+   ========================================= */
+// fetch() permet d'envoyer une requête
+// vers l'adresse de notre API.
+fetch(url)
+    .then(function(reponse) {
+        // On affiche la réponse reçue par l'API
+        // dans la console pour pouvoir l'observer.
+        console.log(reponse);
+    });
 
