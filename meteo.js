@@ -24,3 +24,25 @@ const visibiliteElement = document.getElementById("visibilite");
 const heureElement = document.getElementById("heure");
 const erreurElement = document.getElementById("erreur");
 const weatherIcon = document.getElementById("weather-icon");
+
+/* =========================================
+   3. CONSTRUCTION DE L'URL DE L'API
+   ========================================= */
+
+const url =
+    `https://api.open-meteo.com/v1/forecast` +
+    // Coordonnées de la ville
+    `?latitude=${VILLE.latitude}` +
+    `&longitude=${VILLE.longitude}` +
+    // Données météo actuelles que nous voulons récupérer
+    `&current=temperature_2m` +
+    `,relative_humidity_2m` +
+    `,apparent_temperature` +
+    `,weather_code` +
+    `,wind_speed_10m` +
+    `,surface_pressure` +
+    `,visibility` +
+    // Fuseau horaire de Brazzaville
+    `&timezone=Africa%2FBrazzaville`;
+
+
