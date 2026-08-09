@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+    <title>Meteo Brazzaville</title>
+    <!-- Font Awesome pour les icônes -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+    <!-- Feuille de style -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ==============================
+         APPLICATION
+         ============================== -->
+    <main class="weather-app">
+        <!-- ==============================
+             EN-TETE
+             ============================== -->
+        <header class="app-header">
+            <div class="location">
+                <i class="fa-solid fa-location-dot"></i>
+                <div>
+                    <p class="location-label">
+                        Météo actuelle
+                    </p>
+                    <h1 id="ville">
+                        Brazzaville
+                    </h1>
+                </div>
+            </div>
+        </header>
+        <!-- ==============================
+             CARTE METEO PRINCIPALE
+             ============================== -->
+        <section class="current-weather">
+            <!-- Icône météo -->
+            <div class="weather-icon">
+                <i
+                    id="weather-icon"
+                    class="fa-solid fa-cloud-sun"
+                ></i>
+            </div>
+            <!-- Température -->
+            <div class="temperature">
+                <span id="temperature">
+                    --
+                </span>
+                <span class="temperature-unit">
+                    °C
+                </span>
+            </div>
+            <!-- Condition météo -->
+            <p
+                id="condition"
+                class="weather-condition"
+            >
+                Chargement...
+            </p>
+            <!-- Température ressentie -->
+            <p class="feels-like">
+                Ressenti
+                <strong id="ressenti">
+                    --°C
+                </strong>
+            </p>
+        </section>
+        <!-- ==============================
+             CONDITIONS ACTUELLES
+             ============================== -->
+        <section class="weather-info">
+            <div class="section-header">
+                <h2>
+                    Conditions actuelles
+                </h2>
+            </div>
+            <div class="weather-details">
+                <!-- VENT -->
+                <article class="weather-detail">
+                    <div class="detail-icon">
+                        <i class="fa-solid fa-wind"></i>
+                    </div>
+                    <div class="detail-content">
+                        <p>
+                            Vent
+                        </p>
+                        <strong>
+                            <span id="vent">
+                                --
+                            </span>
+                            km/h
+                        </strong>
+                    </div>
+                </article>
+                <!-- HUMIDITÉ -->
+                <article class="weather-detail">
+                    <div class="detail-icon">
+                        <i class="fa-solid fa-droplet"></i>
+                    </div>
+                    <div class="detail-content">
+                        <p>
+                            Humidité
+                        </p>
+                        <strong>
+                            <span id="humidite">
+                                --
+                            </span>
+                            %
+                        </strong>
+                    </div>
+                </article>
+                <!-- PRESSION -->
+                <article class="weather-detail">
+                    <div class="detail-icon">
+                        <i class="fa-solid fa-gauge-high"></i>
+                    </div>
+                    <div class="detail-content">
+                        <p>
+                            Pression
+                        </p>
+                        <strong>
+                            <span id="pression">
+                                --
+                            </span>
+                            hPa
+                        </strong>
+                    </div>
+                </article>
+                <!-- VISIBILITÉ -->
+                <article class="weather-detail">
+                    <div class="detail-icon">
+                        <i class="fa-solid fa-eye"></i>
+                    </div>
+                    <div class="detail-content">
+                        <p>
+                            Visibilité
+                        </p>
+                        <strong>
+                            <span id="visibilite">
+                                --
+                            </span>
+                            km
+                        </strong>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <!-- ==============================
+             MISE A JOUR
+             ============================== -->
+        <footer class="update">
+            <i class="fa-regular fa-clock"></i>
+            <span>
+                Dernière mise à jour
+            </span>
+            <strong id="heure">
+                --:--
+            </strong>
+        </footer>
+        <!-- ==============================
+             ERREUR
+             ============================== -->
+        <p
+            id="erreur"
+            class="error-message"
+        ></p>
+    </main>
+    <!-- JavaScript -->
+    <script src="meteo.js"></script>
+</body>
+</html>
