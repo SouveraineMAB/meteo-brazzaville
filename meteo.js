@@ -13,7 +13,6 @@ const VILLE = {
    ========================================= */
 
 const villeElement = document.getElementById("ville");
-const dateElement = document.getElementById("date");
 const temperatureElement = document.getElementById("temperature");
 const conditionElement = document.getElementById("condition");
 const ressentiElement = document.getElementById("ressenti");
@@ -113,48 +112,88 @@ function obtenirIcone(code) {
     return "fa-solid fa-cloud";
 }
 
+
 /* =========================================
-    RÉCUPÉRATION DES DONNÉES JSON
+   RÉCUPÉRATION ET AFFICHAGE DE LA MÉTÉO
    ========================================= */
-
 async function obtenirMeteo() {
-
-    const reponse = await fetch(url);
-    const donnees = await reponse.json();
-    const meteo = donnees.current;
-    const codeMeteo = meteo.weather_code;
+    try {
+        const reponse = await fetch(url);
+        if (!reponse.ok) {
+            throw new Error(
+                "Impossible de récupérer les données météo."
+            );
+        }
     
-   /* =========================================
-   AFFICHAGE DES DONNÉES MÉTÉO
-    ========================================= */
-   
-    temperatureElement.textContent = Math.round(meteo.temperature_2m);
-    ressentiElement.textContent = Math.round(meteo.apparent_temperature) + " °C";
-    ventElement.textContent = Math.round(meteo.wind_speed_10m) + " km/h";
-    humiditeElement.textContent =  meteo.relative_humidity_2m + " %";
-    pressionElement.textContent = Math.round(meteo.surface_pressure) + " hPa";
-    visibiliteElement.textContent = (meteo.visibility / 1000).toFixed(1) + " km";
-    villeElement.textContent = VILLE.nom;
-    const heureMeteo = new Date(meteo.time);
-    heureElement.textContent =
-        heureMeteo.toLocaleTimeString("fr-FR", {
-            hour: "2-digit",
-            minute: "2-digit"
-        });
-    dateElement.textContent =
-        heureMeteo.toLocaleDateString("fr-FR", {
-            weekday: "long",
-            day: "numeric",
-            month: "long"
-        });
+        const donnees = await reponse.json();
+        const meteo = donnees.current;
 
-    conditionElement.textContent = obtenirCondition(codeMeteo);
+        /* =========================================
+           DONNÉES PRINCIPALES
+           ========================================= */
+        temperatureElement.textContent =
+            Math.round(meteo.temperature_2m);
+        ressentiElement.textContent =
+            Math.round(meteo.apparent_temperature) + " °C";
+        ventElement.textContent =
+            Math.round(meteo.wind_speed_10m) + " km/h";
+        humiditeElement.textContent =
+            meteo.relative_humidity_2m + " %";
+        pressionElement.textContent =
+            Math.round(meteo.surface_pressure) + " hPa";
+        visibiliteElement.textContent =
+            (meteo.visibility / 1000).toFixed(1) + " km";
 
-    // on recupere l'icone correspondant
-    // aux conditions actuelles
-    weatherIcon.className = obtenirIcone(codeMeteo);
+        /* =========================================
+           VILLE
+           ========================================= */
+        villeElement.textContent =
+            VILLE.nom;
 
+        /* =========================================
+           DATE ET HEURE
+           ========================================= */
+        const heureMeteo =
+            new Date(meteo.time);
+        heureElement.textContent =
+            heureMeteo.toLocaleTimeString(
+                "fr-FR",
+                {
+                    hour: "2-digit",
+                    minute: "2-digit"
+                }
+            );
+        
+        /* =========================================
+           CONDITION ET ICÔNE
+           ========================================= */
+        const codeMeteo =
+            meteo.weather_code;
+        conditionElement.textContent =
+            obtenirCondition(codeMeteo);
+        weatherIcon.className =
+            obtenirIcone(codeMeteo);
+
+        /* =========================================
+           MASQUER L'ERREUR
+           ========================================= */
+        erreurElement.style.display =
+            "none";
+    }
+    catch (erreur) {
+        // Affiche l'erreur dans la console
+        // pour nous aider pendant le développement.
+        console.error(
+            "Erreur météo :",
+            erreur
+        );
+        // Affiche un message compréhensible
+        // directement dans l'application.
+        erreurElement.textContent =
+            "Impossible de charger la météo. Vérifiez votre connexion internet.";
+        erreurElement.style.display =
+            "block";
+    }
 }
-
-// On lance la fonction.
+// Lancement de l'application
 obtenirMeteo();
