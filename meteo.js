@@ -26,7 +26,7 @@ const erreurElement = document.getElementById("erreur");
 const weatherIcon = document.getElementById("weather-icon");
 
 /* =========================================
-   3. CONSTRUCTION DE L'URL DE L'API
+    CONSTRUCTION DE L'URL DE L'API
    ========================================= */
 
 const url =
@@ -46,14 +46,40 @@ const url =
     `&timezone=Africa%2FBrazzaville`;
 
 /* =========================================
-   4. ENVOI DE LA REQUÊTE À L'API
+    RÉCUPÉRATION DES DONNÉES JSON
    ========================================= */
-// fetch() permet d'envoyer une requête
-// vers l'adresse de notre API.
-fetch(url)
-    .then(function(reponse) {
-        // On affiche la réponse reçue par l'API
-        // dans la console pour pouvoir l'observer.
-        console.log(reponse);
-    });
 
+async function obtenirMeteo() {
+
+    const reponse = await fetch(url);
+    const donnees = await reponse.json();
+    const meteo = donnees.current;
+    
+   /* =========================================
+   AFFICHAGE DES DONNÉES MÉTÉO
+    ========================================= */
+   
+    temperatureElement.textContent = Math.round(meteo.temperature_2m);
+    ressentiElement.textContent = Math.round(meteo.apparent_temperature) + " °C";
+    ventElement.textContent = Math.round(meteo.wind_speed_10m) + " km/h";
+    humiditeElement.textContent =  meteo.relative_humidity_2m + " %";
+    pressionElement.textContent = Math.round(meteo.surface_pressure) + " hPa";
+    visibiliteElement.textContent = (meteo.visibility / 1000).toFixed(1) + " km";
+    villeElement.textContent = VILLE.nom;
+    const heureMeteo = new Date(meteo.time);
+    heureElement.textContent =
+        heureMeteo.toLocaleTimeString("fr-FR", {
+            hour: "2-digit",
+            minute: "2-digit"
+        });
+    dateElement.textContent =
+        heureMeteo.toLocaleDateString("fr-FR", {
+            weekday: "long",
+            day: "numeric",
+            month: "long"
+        });
+
+}
+
+// On lance la fonction.
+obtenirMeteo();
