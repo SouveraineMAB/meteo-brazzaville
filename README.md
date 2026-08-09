@@ -114,11 +114,15 @@ La grille des informations météorologiques passe notamment de 2 colonnes sur m
 
 La température principale utilise également une taille responsive afin de rester lisible sur différents écrans.
 
-Captures d’écran
+## Captures d’écran
 
-Version mobile — 375 px
+### Version mobile — 375 px
 
-Version desktop — 1280 px
+![Capture mobile](screenshots/mobile-375.png)
+
+### Version desktop — 1280 px
+
+![Capture desktop](screenshots/desktop-1280.png)
 
 Gestion des erreurs
 
