@@ -45,6 +45,74 @@ const url =
     // Fuseau horaire de Brazzaville
     `&timezone=Africa%2FBrazzaville`;
 
+    /* =========================================
+   CONDITIONS MÉTÉO
+   ========================================= */
+// Open-Meteo utilise des codes numériques
+// pour représenter les conditions météo.
+// Cette fonction transforme ces codes en texte.
+
+function obtenirCondition(code) {
+    const conditions = {
+        0: "Ciel dégagé",
+        1: "Principalement dégagé",
+        2: "Partiellement nuageux",
+        3: "Couvert",
+        45: "Brouillard",
+        48: "Brouillard givrant",
+        51: "Bruine légère",
+        53: "Bruine modérée",
+        55: "Bruine forte",
+        61: "Pluie légère",
+        63: "Pluie modérée",
+        65: "Pluie forte",
+        71: "Neige légère",
+        73: "Neige modérée",
+        75: "Neige forte",
+        80: "Averses légères",
+        81: "Averses modérées",
+        82: "Averses fortes",
+        95: "Orage",
+        96: "Orage avec grêle",
+        99: "Orage avec forte grêle"
+    };
+    return conditions[code] || "Conditions inconnues";
+}
+/* =========================================
+   ICÔNE MÉTÉO
+   ========================================= */
+
+function obtenirIcone(code) {
+    if (code === 0 || code === 1) {
+        return "fa-solid fa-sun";
+    }
+    if (code === 2) {
+        return "fa-solid fa-cloud-sun";
+    }
+    if (code === 3) {
+        return "fa-solid fa-cloud";
+    }
+    if (code === 45 || code === 48) {
+        return "fa-solid fa-smog";
+    }
+    if (code >= 51 && code <= 55) {
+        return "fa-solid fa-cloud-rain";
+    }
+    if (code >= 61 && code <= 65) {
+        return "fa-solid fa-cloud-showers-heavy";
+    }
+    if (code >= 71 && code <= 75) {
+        return "fa-solid fa-snowflake";
+    }
+    if (code >= 80 && code <= 82) {
+        return "fa-solid fa-cloud-rain";
+    }
+    if (code >= 95 && code <= 99) {
+        return "fa-solid fa-cloud-bolt";
+    }
+    return "fa-solid fa-cloud";
+}
+
 /* =========================================
     RÉCUPÉRATION DES DONNÉES JSON
    ========================================= */
@@ -54,6 +122,7 @@ async function obtenirMeteo() {
     const reponse = await fetch(url);
     const donnees = await reponse.json();
     const meteo = donnees.current;
+    const codeMeteo = meteo.weather_code;
     
    /* =========================================
    AFFICHAGE DES DONNÉES MÉTÉO
@@ -78,6 +147,12 @@ async function obtenirMeteo() {
             day: "numeric",
             month: "long"
         });
+
+    conditionElement.textContent = obtenirCondition(codeMeteo);
+
+    // on recupere l'icone correspondant
+    // aux conditions actuelles
+    weatherIcon.className = obtenirIcone(codeMeteo);
 
 }
 
